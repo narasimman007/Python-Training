@@ -1,0 +1,21 @@
+class Solution:
+    def wordPattern(self, pattern, s):
+        words = s.split()
+
+        if len(pattern) != len(words):
+            return False
+
+        d1 = {}
+        d2 = {}
+
+        for i in range(len(pattern)):
+            if pattern[i] in d1 and d1[pattern[i]] != words[i]:
+                return False
+
+            if words[i] in d2 and d2[words[i]] != pattern[i]:
+                return False
+
+            d1[pattern[i]] = words[i]
+            d2[words[i]] = pattern[i]
+
+        return True
